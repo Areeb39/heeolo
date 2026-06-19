@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA — Curated Living & Objects</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#fdf8f6',
+                            100: '#fbeee9',
+                            500: '#d97736', /* Warm organic terracotta accent */
+                            600: '#c25e27',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(24px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body
+    class="bg-[#fafafa] text-zinc-900 font-sans antialiased overflow-x-hidden selection:bg-brand-100 selection:text-brand-600">
+
+    <nav
+        class="sticky top-0 z-40 bg-[#fafafa]/80 backdrop-blur-md border-b border-zinc-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="text-xl font-medium tracking-tight hover:opacity-70 transition-opacity">AURA.</a>
+
+            <div class="relative w-full max-w-sm mx-8 hidden sm:block">
+                <input type="text" id="searchInput" placeholder="Search curated pieces..."
+                    class="w-full bg-zinc-100/60 border border-zinc-200/60 rounded-xl px-5 py-2 text-sm focus:outline-none focus:border-zinc-400 focus:bg-white transition-all placeholder:text-zinc-400">
+                <span class="absolute right-4 top-2.5 text-zinc-400 text-xs pointer-events-none">⌘K</span>
+            </div>
+
+            <div class="flex items-center space-x-6">
+                <button id="authBtn"
+                    class="text-sm font-medium text-zinc-600 hover:text-zinc-900 transition-colors">Sign In</button>
+                <div id="userProfile" class="text-sm font-medium text-zinc-600 hidden items-center space-x-2">
+                    <span id="userGreeting" class="text-zinc-500">Hello</span>
+                    <span id="logoutBtn" class="text-xs text-red-500 hover:underline cursor-pointer ml-2">Log out</span>
+                </div>
+
+                <button id="cartTrigger" class="relative p-2 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2"
+                        stroke="currentColor" class="w-6 h-6 text-zinc-800 group-hover:scale-105 transition-transform">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M15.75 10.5V6a3.75 3.75 0 1,0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0,1-1.12-1.243l1.264-12A1.125 1.125 0 0,1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1,1-.75 0 .375.375 0 0,1 .75 0Zm7.5 0a.375.375 0 1,1-.75 0 .375.375 0 0,1 .75 0Z" />
+                    </svg>
+                    <span id="cartBadge"
+                        class="absolute top-1 right-1 w-4 h-4 bg-brand-50 text-brand-600 rounded-full text-[9px] font-bold flex items-center justify-center scale-0 transition-transform duration-300">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+
+        <header class="mb-24 mt-4 grid md:grid-cols-12 gap-8 items-center animate-fade-in-up">
+            <div class="md:col-span-7 space-y-6">
+                <p class="text-xs font-semibold uppercase tracking-widest text-brand-500">Summer Drop 2026</p>
+                <h1 class="text-4xl md:text-6xl font-light tracking-tight text-zinc-900 leading-[1.1] max-w-xl">
+                    Designed for living. Crafted for absolute comfort.
+                </h1>
+                <p class="text-zinc-500 text-sm max-w-sm leading-relaxed">
+                    A rare collection of essentials focusing on clean structural lines, sustainable textile engineering,
+                    and organic tones.
+                </p>
+            </div>
+            <div
+                class="md:col-span-5 relative rounded-3xl overflow-hidden aspect-[4/3] md:aspect-[3/4] bg-zinc-200 shadow-sm group">
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=800&auto=format&fit=crop"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    alt="Stylish Minimalist Men Fashion Shot">
+            </div>
+        </header>
+
+        <section class="mb-28 opacity-0 animate-fade-in-up" style="animation-delay: 0.2s;">
+            <div class="mb-10">
+                <h2 class="text-xl font-medium tracking-tight">The Core Collection</h2>
+                <p class="text-xs text-zinc-400 mt-1">Thoughtfully developed studio pieces.</p>
+            </div>
+
+            <div id="productContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12"></div>
+
+            <div id="emptyState" class="hidden text-center py-24 max-w-sm mx-auto">
+                <h3 class="text-base font-medium text-zinc-800">We couldn't find that piece...</h3>
+                <p class="text-xs text-zinc-400 mt-2">Maybe double-check your spelling or try searching for something a
+                    bit more general.</p>
+            </div>
+        </section>
+
+        <section class="mb-28 opacity-0 animate-fade-in-up" style="animation-delay: 0.3s;">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div
+                    class="relative rounded-3xl overflow-hidden h-[480px] bg-zinc-900 group flex flex-col justify-end p-8 md:p-12">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=800&auto=format&fit=crop"
+                        alt="Tailoring"
+                        class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-102 transition-transform duration-700 ease-out">
+                    <div class="relative z-10">
+                        <span class="text-[10px] text-brand-100 uppercase tracking-widest font-semibold block mb-2">The
+                            Studio Study</span>
+                        <h3 class="text-2xl font-light text-white mb-4 max-w-xs">The Modern Art of Minimal Tailoring
+                        </h3>
+                        <a href="#"
+                            class="inline-block text-xs font-medium text-white border-b border-white/40 pb-1 hover:border-white transition-colors">Explore
+                            Lookbook →</a>
+                    </div>
+                </div>
+                <div
+                    class="relative rounded-3xl overflow-hidden h-[480px] bg-brand-50 group flex flex-col justify-end p-8 md:p-12 border border-zinc-100">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=800&auto=format&fit=crop"
+                        alt="Objects"
+                        class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:scale-102 transition-transform duration-700 ease-out mix-blend-multiply">
+                    <div class="relative z-10">
+                        <span
+                            class="text-[10px] text-brand-600 uppercase tracking-widest font-semibold block mb-2">Living
+                            Spaces</span>
+                        <h3 class="text-2xl font-light text-zinc-900 mb-4 max-w-xs">Functional Objects That Tell a Real
+                            Story</h3>
+                        <a href="#"
+                            class="inline-block text-xs font-medium text-zinc-900 border-b border-zinc-900/30 pb-1 hover:border-zinc-900 transition-colors">Browse
+                            Objects →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16 bg-zinc-50 border border-zinc-200/50 rounded-3xl p-8 md:p-12 opacity-0 animate-fade-in-up"
+            style="animation-delay: 0.4s;">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-y-10 gap-x-8">
+                <div class="space-y-3">
+                    <div class="w-8 h-8 rounded-xl bg-brand-100 flex items-center justify-center text-brand-600">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                        </svg>
+                    </div>
+                    <h4 class="text-sm font-medium text-zinc-900">Conscious Shipping</h4>
+                    <p class="text-xs text-zinc-500 leading-relaxed">We pick and pack your pieces by hand using 100%
+                        plastic-free, zero-waste biodegradable packaging structures.</p>
+                </div>
+                <div class="space-y-3">
+                    <div class="w-8 h-8 rounded-xl bg-brand-100 flex items-center justify-center text-brand-600">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H17" />
+                        </svg>
+                    </div>
+                    <h4 class="text-sm font-medium text-zinc-900">Thoughtful Exchange</h4>
+                    <p class="text-xs text-zinc-500 leading-relaxed">Not exactly what you envisioned? No pressure. We
+                        accept returns within 30 days and provide pre-printed organic return slips.</p>
+                </div>
+                <div class="space-y-3">
+                    <div class="w-8 h-8 rounded-xl bg-brand-100 flex items-center justify-center text-brand-600">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-sm font-medium text-zinc-900">Human Connection</h4>
+                    <p class="text-xs text-zinc-500 leading-relaxed">We absolutely dislike automated bot workflows. When
+                        you text or email our care department, you interact natively with our studio creators.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-zinc-100">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-y-12 gap-x-8">
+                <div class="space-y-4">
+                    <h3 class="text-lg font-medium tracking-tight">AURA.</h3>
+                    <p class="text-xs text-zinc-400 leading-relaxed max-w-xs">A modern design studio engineering
+                        long-lasting garments, curated accessories, and subtle objects.</p>
+                </div>
+                <div>
+                    <h4 class="text-[10px] font-semibold text-zinc-900 uppercase tracking-widest mb-4">Collection</h4>
+                    <ul class="space-y-2.5 text-xs text-zinc-500">
+                        <li><a href="#" class="hover:text-zinc-900 transition-colors">All Studio Pieces</a></li>
+                        <li><a href="#" class="hover:text-zinc-900 transition-colors">New Drops</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-[10px] font-semibold text-zinc-900 uppercase tracking-widest mb-4">Company</h4>
+                    <ul class="space-y-2.5 text-xs text-zinc-500">
+                        <li><a href="#" class="hover:text-zinc-900 transition-colors">Our Ethos</a></li>
+                        <li><a href="#" class="hover:text-zinc-900 transition-colors">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="text-[10px] font-semibold text-zinc-900 uppercase tracking-widest">Join our journal</h4>
+                    <div
+                        class="flex items-center border border-zinc-200 rounded-xl p-1 bg-zinc-50/50 focus-within:bg-white focus-within:border-zinc-400 transition-all">
+                        <input type="email" placeholder="Your email address"
+                            class="w-full bg-transparent px-3 py-1.5 text-xs focus:outline-none placeholder:text-zinc-400">
+                        <button
+                            class="bg-zinc-900 text-white text-[11px] font-medium px-4 py-2 rounded-lg hover:bg-zinc-800 transition-colors">Join</button>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="border-t border-zinc-100 mt-16 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <span class="text-[11px] text-zinc-400">© 2026 Aura Inc. Handcrafted in Karachi.</span>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cartDrawer" class="fixed inset-0 z-50 pointer-events-none overflow-hidden" role="dialog" aria-modal="true">
+        <div id="cartBackdrop"
+            class="absolute inset-0 bg-zinc-900/10 backdrop-blur-xs opacity-0 transition-opacity duration-300 pointer-events-none">
+        </div>
+        <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+            <div id="cartPanel"
+                class="w-screen max-w-md bg-white pointer-events-auto transform translate-x-full transition-transform duration-500 shadow-2xl flex flex-col">
+                <div class="px-6 py-6 border-b border-zinc-100 flex items-center justify-between">
+                    <h2 class="text-base font-medium text-zinc-900">Your Selection</h2>
+                    <button id="closeCart" class="p-2 text-zinc-400 hover:text-zinc-600 transition-colors">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <div id="cartItemsWrapper" class="flex-1 overflow-y-auto px-6 py-6 space-y-6"></div>
+                <div class="border-t border-zinc-100 px-6 py-6 bg-zinc-50/50">
+                    <div class="flex justify-between text-sm font-medium text-zinc-900 mb-4">
+                        <p>Subtotal</p>
+                        <p id="cartTotal">$0.00</p>
+                    </div>
+                    <button class="w-full bg-zinc-900 text-white font-medium py-3.5 rounded-xl text-xs">Proceed to
+                        Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="authModal"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/20 backdrop-blur-xs hidden opacity-0 transition-opacity duration-300">
+        <div
+            class="bg-white rounded-3xl overflow-hidden max-w-3xl w-full grid md:grid-cols-2 shadow-2xl transform scale-95 transition-transform duration-300">
+            <div class="bg-brand-50 p-8 flex flex-col justify-between hidden md:flex border-r border-zinc-100">
+                <span class="text-xs font-semibold tracking-tight">AURA STUDIO.</span>
+                <div>
+                    <h4 class="text-xl font-light text-zinc-800 mb-2">Join the collective.</h4>
+                    <p class="text-xs text-zinc-400">Preserve your custom design settings natively.</p>
+                </div>
+                <span class="text-[10px] text-zinc-400">© 2026 Aura Architecture.</span>
+            </div>
+            <div class="p-8 relative">
+                <button id="closeAuth"
+                    class="absolute top-5 right-5 text-zinc-400 hover:text-zinc-600 transition-colors">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+
+                <div id="loginFormState" class="space-y-5">
+                    <div>
+                        <h3 class="text-lg font-medium">Welcome back</h3>
+                    </div>
+                    <form id="loginForm" class="space-y-4">
+                        <div>
+                            <label
+                                class="block text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">Email</label>
+                            <input type="email" id="loginEmail" required
+                                class="auth-input w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-zinc-500">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">Password</label>
+                            <input type="password" id="loginPassword" required
+                                class="auth-input w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-zinc-500">
+                        </div>
+                        <p id="loginError" class="text-xs text-brand-600 hidden"></p>
+                        <button type="submit"
+                            class="w-full bg-zinc-900 text-white font-medium py-3 rounded-xl text-xs flex items-center justify-center">
+                            <span class="btn-text">Sign In</span>
+                            <span
+                                class="spinner hidden ml-2 w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                        </button>
+                    </form>
+                    <p class="text-xs text-center text-zinc-400">First time? <button id="switchToSignup"
+                            class="text-zinc-900 font-medium hover:underline">Create account</button></p>
+                </div>
+
+                <div id="signupFormState" class="space-y-5 hidden">
+                    <div>
+                        <h3 class="text-lg font-medium">Create your profile</h3>
+                    </div>
+                    <form id="signupForm" class="space-y-4">
+                        <div>
+                            <label
+                                class="block text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">Email</label>
+                            <input type="email" id="signupEmail" required
+                                class="auth-input w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-zinc-500">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">Password</label>
+                            <input type="password" id="signupPassword" required
+                                class="auth-input w-full border border-zinc-200 rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-zinc-500">
+                        </div>
+                        <p id="signupError" class="text-xs text-brand-600 hidden"></p>
+                        <button type="submit"
+                            class="w-full bg-zinc-900 text-white font-medium py-3 rounded-xl text-xs flex items-center justify-center">
+                            <span class="btn-text">Create Account</span>
+                            <span
+                                class="spinner hidden ml-2 w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                        </button>
+                    </form>
+                    <p class="text-xs text-center text-zinc-400">Member? <button id="switchToLogin"
+                            class="text-zinc-900 font-medium hover:underline">Log in</button></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
